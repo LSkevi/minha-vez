@@ -1,0 +1,37 @@
+# One-command local stack: Spring Boot app + Postgres (SPEC section 9).
+# Usage: docker compose up --build
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-minhavez}
+      POSTGRES_USER: ${DB_USERNAME:-minhavez}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-minhavez}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-minhavez} -d ${DB_NAME:-minhavez}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-minhavez}
+      DB_USERNAME: ${DB_USERNAME:-minhavez}
+      DB_PASSWORD: ${DB_PASSWORD:-minhavez}
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
