@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.minhavez</groupId>
+        <artifactId>minha-vez-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>engine</artifactId>
+    <name>Minha Vez Engine</name>
+    <description>
+        Pure Java rules engine (package com.minhavez.engine). ZERO Spring or framework
+        dependencies, only JUnit 5 and Mockito at test scope (ADR-0001, SPEC section 5).
+    </description>
+
+    <properties>
+        <!--
+          Target is >= 85% on the mature engine (SPEC section 8.1). The skeleton starts
+          lower and the gate rises as real rules logic lands milestone by milestone.
+        -->
+        <jacoco.line.coverage>0.50</jacoco.line.coverage>
+    </properties>
+
+    <!--
+      No Spring. No JPA. No HTTP. The dependency graph is the first line of defense for the
+      engine purity claim (ADR-0001 / SPEC section 8.3).
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>
