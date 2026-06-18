@@ -5,12 +5,11 @@ package com.minhavez.engine;
  *
  * <p>The full contract carries the character state, resource ledger, prepared spells, action
  * budget, active effects, and the rule-system id. This skeleton starts with the two fields the
- * minimal {@link TurnEngine} needs and grows field by field as the engine milestones land
- * (SPEC section 10). Same input always yields the same output: no I/O, no clock, no RNG.
+ * minimal {@link TurnEngine} needs and grows field by field as the engine milestones land (SPEC
+ * section 10). Same input always yields the same output: no I/O, no clock, no RNG.
  *
  * @param characterId identity of the character whose turn is being built
- * @param ruleSystem the rule system to interpret, e.g. {@code "dnd5e"} (abstraction seam,
- *     ADR-0003)
+ * @param ruleSystem the rule system to interpret, e.g. {@code "dnd5e"} (abstraction seam, ADR-0003)
  */
 public record TurnContext(String characterId, String ruleSystem) {
 

@@ -8,8 +8,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 /**
- * First engine test, establishing the TDD pattern (SPEC section 8.1). The engine is pure, so
- * these tests need no Spring context, DB, or network.
+ * First engine test, establishing the TDD pattern (SPEC section 8.1). The engine is pure, so these
+ * tests need no Spring context, DB, or network.
  */
 class DefaultTurnEngineTest {
 

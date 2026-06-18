@@ -6,9 +6,9 @@ import java.util.Map;
 /**
  * Immutable output of the engine: everything the UI renders for a turn (SPEC section 5.1).
  *
- * <p>The frontend is a render-only projection of this structure and contains no rules logic.
- * This skeleton models the option groups; movement summary and rule notes join as the engine
- * milestones land (SPEC section 10).
+ * <p>The frontend is a render-only projection of this structure and contains no rules logic. This
+ * skeleton models the option groups; movement summary and rule notes join as the engine milestones
+ * land (SPEC section 10).
  *
  * @param groups legal and illegal options grouped by action-economy budget
  */
